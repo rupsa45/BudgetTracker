@@ -1,0 +1,14 @@
+spring:
+  mongodb:
+    uri: mongodb+srv://expense:expense12@cluster0.pbufztl.mongodb.net/expense_tracker
+  data:
+    mongodb:
+      auto-index-creation: true
+
+server:
+  port: 8090
+  servlet:
+    context-path: /api
+jwt:
+  secret: zb/0XpZTMqQDuVK+TzQbV/btcCSLkk1EbRzhTSFkWyE=
+  expiration: 86400000

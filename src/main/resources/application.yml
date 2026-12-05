@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: BudgetTracker
+
+  profiles:
+    active: dev
