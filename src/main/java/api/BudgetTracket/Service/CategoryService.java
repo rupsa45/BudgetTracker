@@ -62,7 +62,7 @@ public class CategoryService {
 
     String userId = getLoggedInUserId();
 
-    return categoryRepository.findByUserIdAndUsername(id, userId)
+    return categoryRepository.findByIdAndUserId(id, userId)
         .orElseThrow(() -> new IllegalArgumentException("Category not found"));
   }
 
@@ -73,7 +73,7 @@ public class CategoryService {
     String userId = getLoggedInUserId();
 
     Category category = categoryRepository
-        .findByUserIdAndUsername(id, userId)
+        .findByIdAndUserId(id, userId)
         .orElseThrow(() -> new IllegalArgumentException("Category not found"));
 
     category.setName(request.name());
@@ -87,7 +87,7 @@ public class CategoryService {
     String userId = getLoggedInUserId();
 
     Category category = categoryRepository
-        .findByUserIdAndUsername(id, userId)
+        .findByIdAndUserId(id, userId)
         .orElseThrow(() -> new IllegalArgumentException("Category not found"));
 
     categoryRepository.delete(category);

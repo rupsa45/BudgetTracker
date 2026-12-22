@@ -11,5 +11,6 @@ public interface CategoryRepository extends MongoRepository<Category, String> {
 
   List<Category> findByUserId(String userId);
 
-  Optional<Category> findByUserIdAndUsername(String userId, String name);
+  Optional<Category> findByIdAndUserId(String id, String userId);
+
 }

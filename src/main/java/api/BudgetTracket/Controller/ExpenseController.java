@@ -2,11 +2,11 @@ package api.BudgetTracket.Controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 import api.BudgetTracket.Entity.Expense;
 import api.BudgetTracket.Service.ExpenseService;
@@ -15,26 +15,28 @@ import api.BudgetTracket.Service.ExpenseService;
 @RequestMapping("/expenses")
 public class ExpenseController {
 
-  private final ExpenseService service;
+  private final ExpenseService expenseService;
 
-  public ExpenseController(ExpenseService service) {
-    this.service = service;
+  public ExpenseController(ExpenseService expenseService) {
+    this.expenseService = expenseService;
   }
 
+  // Add a new expense
   @PostMapping
-  public Expense addExpense(@RequestBody Expense expense) {
+  public ResponseEntity<Expense> addExpense(
+      @Valid @RequestBody Expense expense) {
 
-    // Replace with authenticated user's ID
-    String userId = "USER_ID";
+    Expense savedExpense = expenseService.addExpense(expense);
 
-    return service.addExpense(expense, userId);
+    return ResponseEntity.status(HttpStatus.CREATED).body(savedExpense);
   }
 
+  // Get all expenses of the logged-in user
   @GetMapping
-  public List<Expense> getExpenses() {
+  public ResponseEntity<List<Expense>> getExpenses() {
 
-    String userId = "USER_ID";
+    List<Expense> expenses = expenseService.getExpenses();
 
-    return service.getExpenses(userId);
+    return ResponseEntity.ok(expenses);
   }
 }
