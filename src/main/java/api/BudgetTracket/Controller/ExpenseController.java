@@ -39,4 +39,12 @@ public class ExpenseController {
 
     return ResponseEntity.ok(expenses);
   }
+
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> deleteExpense(@PathVariable String id) {
+
+    expenseService.deleteExpense(id);
+
+    return ResponseEntity.noContent().build();
+  }
 }
